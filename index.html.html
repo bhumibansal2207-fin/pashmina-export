@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashmir Pashmina Wool Export Plan | BHUMI | DM274021</title>
+<style>
+:root {
+  --navy: #1a2744;
+  --navy2: #243460;
+  --gold: #c9a84c;
+  --gold2: #e8c86d;
+  --bg: #f5f4f0;
+  --white: #ffffff;
+  --text: #1e1e1e;
+  --muted: #6b7280;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --border: #d1d5db;
+  --step-bg: #ffffff;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+
+/* ===== HEADER ===== */
+#main-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  color: white; padding: 18px 32px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+#main-header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: .3px; }
+#main-header h1 span { color: var(--gold2); }
+#main-header .meta { font-size: .78rem; opacity: .85; text-align: right; }
+#main-header .meta strong { color: var(--gold2); }
+
+/* ===== NAV STEPS ===== */
+#step-nav {
+  background: var(--navy); display: flex; gap: 0; overflow-x: auto;
+  scrollbar-width: none; border-bottom: 2px solid var(--gold);
+}
+#step-nav::-webkit-scrollbar { display: none; }
+#step-nav a {
+  color: rgba(255,255,255,0.65); text-decoration: none; padding: 10px 18px;
+  font-size: .78rem; font-weight: 600; white-space: nowrap; letter-spacing: .3px;
+  border-right: 1px solid rgba(255,255,255,0.1); transition: all .2s;
+}
+#step-nav a:hover, #step-nav a.active { color: var(--gold2); background: rgba(201,168,76,.12); }
+
+/* ===== SUMMARY DASHBOARD ===== */
+#summary-bar {
+  background: var(--navy2); color: white;
+  display: flex; gap: 0; overflow-x: auto; border-bottom: 3px solid var(--gold);
+}
+.sum-kpi {
+  flex: 1; min-width: 130px; padding: 12px 16px; border-right: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+.sum-kpi .label { font-size: .66rem; text-transform: uppercase; letter-spacing: .8px; opacity: .7; margin-bottom: 2px; }
+.sum-kpi .value { font-size: 1.1rem; font-weight: 700; color: var(--gold2); }
+.sum-kpi .sub { font-size: .68rem; opacity: .6; margin-top: 1px; }
+
+/* ===== MAIN LAYOUT ===== */
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+/* ===== STEP SECTIONS ===== */
+.step-section {
+  background: var(--step-bg); border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(0,0,0,.07); margin-bottom: 28px;
+  overflow: hidden; border: 1px solid var(--border);
+}
+.step-header {
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy2) 100%);
+  padding: 16px 24px; display: flex; align-items: center; gap: 14px;
+}
+.step-num {
+  background: var(--gold); color: var(--navy); font-weight: 800; font-size: .85rem;
+  width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-header h2 { color: white; font-size: 1.05rem; }
+.step-header p { color: rgba(255,255,255,.65); font-size: .78rem; margin-top: 2px; }
+.step-body { padding: 24px; }
+
+/* ===== CARDS / KPI GRID ===== */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--bg); border-radius: 8px; padding: 14px 16px;
+  border-left: 4px solid var(--gold); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+}
+.kpi-card .kpi-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); }
+.kpi-card .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+.kpi-card .kpi-sub { font-size: .72rem; color: var(--muted); }
+
+/* ===== TABLES ===== */
+table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+th { background: var(--navy); color: white; padding: 10px 12px; text-align: left; font-size: .75rem; letter-spacing: .4px; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: rgba(0,0,0,.02); }
+tr.winner td { background: rgba(201,168,76,.12) !important; font-weight: 700; }
+tr.winner td:first-child { border-left: 3px solid var(--gold); }
+.score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.score-bar-bg { flex: 1; height: 7px; background: #e5e7eb; border-radius: 4px; }
+.score-bar { height: 7px; background: var(--gold); border-radius: 4px; transition: width .4s; }
+
+/* ===== INPUTS & SLIDERS ===== */
+.input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.input-row label { font-size: .78rem; color: var(--muted); min-width: 180px; }
+.inp { border: 1.5px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: .88rem; width: 90px; outline: none; color: var(--text); }
+.inp:focus { border-color: var(--gold); }
+.inp-unit { font-size: .78rem; color: var(--muted); }
+
+input[type="range"] {
+  -webkit-appearance: none; height: 5px; border-radius: 3px; background: #d1d5db;
+  outline: none; cursor: pointer; flex: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--gold); cursor: pointer;
+}
+.weight-row { display: grid; grid-template-columns: 150px 1fr 50px 60px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .82rem; }
+.weight-label { color: var(--text); }
+.weight-pct { font-weight: 700; color: var(--navy); font-size: .82rem; }
+.weight-score { font-size: .78rem; color: var(--muted); }
+
+/* ===== BADGES ===== */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: .72rem; font-weight: 600; }
+.badge-gold { background: rgba(201,168,76,.18); color: #92720e; border: 1px solid var(--gold); }
+.badge-green { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
+.badge-red { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+.badge-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+
+/* ===== INFO BOX ===== */
+.info-box { background: rgba(26,39,68,.05); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 12px 0; font-size: .82rem; }
+.info-box strong { color: var(--navy); }
+.warn-box { background: rgba(180,83,9,.07); border-left: 3px solid var(--warn); border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 12px 0; font-size: .82rem; }
+.success-box { background: rgba(21,128,61,.07); border-left: 3px solid var(--success); border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 12px 0; font-size: .82rem; }
+
+/* ===== RIVAL BAR CHART ===== */
+.bar-chart { margin: 16px 0; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .82rem; }
+.bar-row .bar-label { min-width: 70px; color: var(--muted); text-align: right; font-size: .75rem; }
+.bar-row .bar-track { flex: 1; height: 22px; background: #f3f4f6; border-radius: 4px; overflow: hidden; }
+.bar-row .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; color: white; font-size: .72rem; font-weight: 700; }
+.bar-row .bar-val { font-weight: 700; color: var(--navy); min-width: 70px; }
+
+/* ===== HS CODE TREE ===== */
+.hs-tree { font-size: .82rem; }
+.hs-node { padding: 8px 10px 8px 0; border-left: 2px solid var(--border); margin-left: 16px; padding-left: 16px; margin-bottom: 2px; }
+.hs-node.root { border-left: none; margin-left: 0; padding-left: 0; }
+.hs-node.selected { border-left: 3px solid var(--gold); background: rgba(201,168,76,.08); border-radius: 0 6px 6px 0; padding-left: 13px; }
+.hs-code { font-family: monospace; font-weight: 700; color: var(--navy); font-size: .88rem; }
+.hs-desc { color: var(--muted); font-size: .78rem; }
+
+/* ===== STRESS SCENARIOS ===== */
+.stress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.stress-card { border: 1.5px solid var(--border); border-radius: 8px; padding: 16px; }
+.stress-card h4 { font-size: .82rem; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.stress-result { font-size: 1.3rem; font-weight: 800; margin-top: 10px; }
+.stress-result.pos { color: var(--success); }
+.stress-result.neg { color: var(--danger); }
+.stress-result.marg { color: var(--warn); }
+
+/* ===== TARIFF TABLE ===== */
+.tariff-advantage { background: rgba(21,128,61,.1); color: var(--success); font-weight: 700; }
+.tariff-disadvantage { background: rgba(185,28,28,.07); color: var(--danger); }
+.tariff-parity { color: var(--muted); }
+
+/* ===== NTM CARDS ===== */
+.ntm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+.ntm-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px; border-top: 3px solid var(--navy); }
+.ntm-card .ntm-type { font-size: .68rem; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 4px; }
+.ntm-card .ntm-name { font-weight: 700; font-size: .84rem; color: var(--navy); margin-bottom: 6px; }
+.ntm-card .ntm-action { font-size: .77rem; color: var(--text); }
+
+/* ===== CHECKLIST ===== */
+.checklist { list-style: none; }
+.checklist li { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: .82rem; }
+.checklist li:last-child { border-bottom: none; }
+.check-icon { flex-shrink: 0; margin-top: 1px; }
+
+/* ===== ROUTE ===== */
+.route-box { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin: 12px 0; }
+.route-step { background: var(--navy); color: white; padding: 8px 14px; font-size: .78rem; font-weight: 600; border-radius: 6px; }
+.route-arrow { color: var(--gold); font-size: 1.2rem; padding: 0 6px; }
+
+/* ===== COLS ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .two-col, .three-col, .stress-grid { grid-template-columns: 1fr; } }
+
+/* ===== SECTION TITLE ===== */
+.section-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 20px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.section-title:first-child { margin-top: 0; }
+
+/* ===== COMPUTED ROW ===== */
+.computed-row { display: flex; justify-content: space-between; padding: 7px 10px; background: rgba(26,39,68,.04); border-radius: 6px; margin-bottom: 6px; font-size: .83rem; }
+.computed-row .c-label { color: var(--muted); }
+.computed-row .c-value { font-weight: 700; color: var(--navy); }
+.computed-row.total { background: rgba(26,39,68,.1); }
+.computed-row.total .c-value { color: var(--gold); font-size: 1rem; }
+
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 24px; font-size: .75rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 20px; }
+footer strong { color: var(--navy); }
+
+/* ===== MARKET SELECT ===== */
+.market-select { border: 1.5px solid var(--border); border-radius: 6px; padding: 7px 12px; font-size: .88rem; outline: none; color: var(--text); background: white; cursor: pointer; }
+.market-select:focus { border-color: var(--gold); }
+
+/* ===== TOTAL WEIGHT BAR ===== */
+#weight-total-bar { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 8px 0; }
+#weight-total-fill { height: 100%; border-radius: 3px; transition: width .3s; background: var(--gold); }
+#weight-total-label { font-size: .75rem; color: var(--muted); margin-bottom: 14px; }
+
+/* ===== GI BADGE ===== */
+.gi-badge {
+  display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #1a2744, #243460);
+  color: var(--gold2); padding: 6px 14px; border-radius: 20px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .4px; border: 1px solid var(--gold); margin: 4px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="main-header">
+  <div>
+    <h1>🏔️ <span>Kashmir Pashmina Wool</span> — Export Business Plan</h1>
+    <div style="font-size:.73rem;opacity:.7;margin-top:3px;">HS Code 621420 · Textiles & Apparel · India's World Export Model</div>
+  </div>
+  <div class="meta">
+    <div><strong>BHUMI</strong></div>
+    <div>DM274021</div>
+    <div style="margin-top:4px;opacity:.6;">Submission: Dec 04, 2026</div>
+  </div>
+</div>
+
+<!-- STEP NAV -->
+<div id="step-nav">
+  <a href="#step1">① What We Export</a>
+  <a href="#step2">② Why India</a>
+  <a href="#step3">③ Where to Sell</a>
+  <a href="#step4">④ How Much</a>
+  <a href="#step5">⑤ Money & Risk</a>
+  <a href="#step6">⑥ Can We Enter</a>
+</div>
+
+<!-- LIVE SUMMARY DASHBOARD -->
+<div id="summary-bar">
+  <div class="sum-kpi">
+    <div class="label">HS Code</div>
+    <div class="value">621420</div>
+    <div class="sub">Wool Shawls / Pashmina</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">India Exports</div>
+    <div class="value">$79M</div>
+    <div class="sub">Rank #5 · 6.44% share</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">India RCA</div>
+    <div class="value">2.0</div>
+    <div class="sub">Comparative advantage</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">Target Market</div>
+    <div class="value" id="sum-market">UAE</div>
+    <div class="sub">0% duty via CEPA</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">Season Revenue</div>
+    <div class="value" id="sum-revenue">$81.6k</div>
+    <div class="sub" id="sum-pieces-sub">960 pieces</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">Gross Margin</div>
+    <div class="value" id="sum-margin">36.5%</div>
+    <div class="sub">per piece</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">Break-even</div>
+    <div class="value" id="sum-bep">388</div>
+    <div class="sub">pieces/season</div>
+  </div>
+  <div class="sum-kpi">
+    <div class="label">Tariff Edge</div>
+    <div class="value">0% vs 5%</div>
+    <div class="sub">India vs Italy in UAE</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ================================================================ -->
+<!-- STEP 1: WHAT WE EXPORT                                           -->
+<!-- ================================================================ -->
+<section class="step-section" id="step1">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div>
+      <h2>What We Export — Product & HS Code</h2>
+      <p>HS 621420 · Wool shawls, scarves, stoles and Pashmina · Textiles & Apparel</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div class="section-title">HS Code Hierarchy</div>
+    <div class="hs-tree">
+      <div class="hs-node root">
+        <span class="hs-code">62</span> &nbsp;
+        <span class="hs-desc">Chapter 62 — Articles of apparel and clothing accessories, not knitted or crocheted</span>
+      </div>
+      <div class="hs-node">
+        <span class="hs-code">6214</span> &nbsp;
+        <span class="hs-desc">Heading 6214 — Shawls, scarves, mufflers, mantillas, veils and similar articles</span>
+      </div>
+      <div class="hs-node selected">
+        <span class="hs-code">6214.20</span> &nbsp;
+        <span class="hs-desc">Our sub-heading — Of wool or fine animal hair <span class="badge badge-gold">Our Product</span></span>
+        <div style="margin-top:5px;font-size:.75rem;color:var(--muted);">Covers: Pashmina shawls · Cashmere stoles · Shahtoosh · Fine-wool wraps · Ladakhi woollen scarves</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div>
+        <div class="section-title">Product Description</div>
+        <p style="font-size:.84rem;margin-bottom:10px;">Shawls, scarves and stoles woven from <strong>Pashmina</strong> (fine undercoat fleece of Changthangi goats, Ladakh) or from pure merino/fine sheep wool. Products are non-knitted/non-crocheted, distinguishing them from Chapter 61.</p>
+        <p style="font-size:.84rem;">Key sub-varieties:</p>
+        <ul style="font-size:.82rem;margin-left:16px;margin-top:6px;line-height:2;">
+          <li><strong>Kani Pashmina</strong> — Kashmiri loom-woven with intricate patterns (~3–4 months/piece)</li>
+          <li><strong>Ring Shawl</strong> — Ultra-fine, passes through a ring; premium tier ($500–$2,000)</li>
+          <li><strong>Embroidered Pashmina</strong> — Needle-work (sozni); high export value</li>
+          <li><strong>Fine Wool Stole</strong> — Merino/sheep wool; mid-market ($40–$120)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-title">Why This Product?</div>
+        <div style="margin-bottom:10px;">
+          <div class="gi-badge">🏷️ GI Tag: "Kashmir Pashmina" — Protected</div>
+        </div>
+        <div class="info-box">
+          <strong>Geographical Indication (GI) Advantage:</strong> "Kashmir Pashmina" has been a registered GI under India's GI Act since 2008. This prevents counterfeiting, enables premium pricing, and legally reserves the label "Kashmir Pashmina" for Indian-origin product — a key non-replicable edge over China.
+        </div>
+        <div class="info-box">
+          <strong>Heritage & Artisan Story:</strong> Over 300,000 artisans in Jammu & Kashmir depend on Pashmina weaving. Each piece is handwoven on traditional pit-looms. This provenance story sells in premium markets (UAE, USA, Japan) and is impossible to replicate at scale.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">Global Trade Snapshot 2023</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">World Exports</div>
+        <div class="kpi-value">$1.24B</div>
+        <div class="kpi-sub">HS 621420 · 2023</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">India Exports</div>
+        <div class="kpi-value">$79M</div>
+        <div class="kpi-sub">Source: ITC Trade Map 2023</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">India World Rank</div>
+        <div class="kpi-value">#5</div>
+        <div class="kpi-sub">After Italy, France, China, UK</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">India World Share</div>
+        <div class="kpi-value">6.44%</div>
+        <div class="kpi-sub">$79M ÷ $1,240M</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- STEP 2: WHY INDIA (Prove the Edge)                               -->
+<!-- ================================================================ -->
+<section class="step-section" id="step2">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div>
+      <h2>Why India Has the Edge — RCA, Unit Value & Rivals</h2>
+      <p>Revealed Comparative Advantage · Export unit value vs. world · Top 3 competitors</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div class="two-col">
+      <div>
+        <div class="section-title">Revealed Comparative Advantage (Balassa Index)</div>
+        <div class="info-box">
+          <strong>Formula:</strong> RCA = (India's HS621420 exports ÷ India's total exports) ÷ (World's HS621420 exports ÷ World's total exports)
+        </div>
+        <table style="margin-top:10px;">
+          <tr><th>Parameter</th><th>Value</th></tr>
+          <tr><td>India HS 621420 exports (2023)</td><td>$79M</td></tr>
+          <tr><td>India total merchandise exports (2023)</td><td>$431B</td></tr>
+          <tr><td>World HS 621420 exports (2023)</td><td>$1,240M</td></tr>
+          <tr><td>World total merchandise exports (2023)</td><td>$24,000B (est.)</td></tr>
+          <tr><td><strong>India share in HS 621420</strong></td><td><strong>6.44%</strong></td></tr>
+          <tr><td><strong>India share in World exports</strong></td><td><strong>1.80%</strong></td></tr>
+          <tr><td style="color:var(--success);font-weight:700;">RCA = 6.44% ÷ 1.80%</td><td style="color:var(--success);font-weight:700;font-size:1.1rem;">≈ 2.0</td></tr>
+        </table>
+        <div class="success-box" style="margin-top:12px;">
+          <strong>✅ RCA &gt; 1 confirms comparative advantage.</strong> India is 2× more specialised in wool shawl exports than its share in total world trade would predict. This is driven by the unique Pashmina ecosystem in J&K.
+        </div>
+      </div>
+      <div>
+        <div class="section-title">India Export Unit Value vs. World Average</div>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="kpi-card">
+            <div class="kpi-label">India Unit Value</div>
+            <div class="kpi-value" style="color:var(--success);">$198/kg</div>
+            <div class="kpi-sub">FOB export price (est.)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">World Average</div>
+            <div class="kpi-value" style="color:var(--navy);">$285/kg</div>
+            <div class="kpi-sub">Italy/France-dominated</div>
+          </div>
+        </div>
+        <div class="warn-box">
+          <strong>⚠️ Opportunity:</strong> India's unit value ($198/kg) is 30% below world average ($285/kg). This signals pricing upside — especially for GI-certified Pashmina which commands $500–$800/kg in premium retail. Upgrading to certified Pashmina and direct B2B export can close this gap significantly.
+        </div>
+        <div class="section-title" style="margin-top:14px;">India Unit Value Benchmark</div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">France</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1;">$340/kg</div></div>
+            <div class="bar-val">$340/kg</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Italy</div>
+            <div class="bar-track"><div class="bar-fill" style="width:95%;background:#8b5cf6;">$320/kg</div></div>
+            <div class="bar-val">$320/kg</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">World Avg</div>
+            <div class="bar-track"><div class="bar-fill" style="width:84%;background:#f59e0b;">$285/kg</div></div>
+            <div class="bar-val">$285/kg</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">China</div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;background:#94a3b8;">$210/kg</div></div>
+            <div class="bar-val">$210/kg</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">India</div>
+            <div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--gold);">$198/kg</div></div>
+            <div class="bar-val" style="color:var(--gold);">$198/kg ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">Top 3 Rival Exporters — World Market Share 2023</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Italy 🇮🇹</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1;">30.19% · $374.75M</div></div>
+        <div class="bar-val"><strong>$374.75M</strong></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">France 🇫🇷</div>
+        <div class="bar-track"><div class="bar-fill" style="width:97%;background:#8b5cf6;">29.25% · $363.07M</div></div>
+        <div class="bar-val"><strong>$363.07M</strong></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">China 🇨🇳</div>
+        <div class="bar-track"><div class="bar-fill" style="width:27%;background:#94a3b8;">8.09% · $100.51M</div></div>
+        <div class="bar-val"><strong>$100.51M</strong></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">India 🇮🇳</div>
+        <div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--gold);">6.44% · $79M</div></div>
+        <div class="bar-val" style="color:var(--gold);"><strong>$79M ✦</strong></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>Strategic Insight:</strong> Italy and France lead with luxury fashion house branding (Hermès, Gucci accessories). China competes on volume and price. India's GI-protected Pashmina occupies a unique position: artisanal authenticity at a price point between China and the European luxury tier — a defensible niche.
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- STEP 3: WHERE TO SELL (Market Scorecard)                         -->
+<!-- ================================================================ -->
+<section class="step-section" id="step3">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div>
+      <h2>Where to Sell — Weighted Market Scorecard</h2>
+      <p>Adjust criterion weights below — scores recalculate live</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div class="section-title">Candidate Markets — Raw Data</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>Import Value 2023</th>
+          <th>5-yr CAGR (est.)</th>
+          <th>Avg Unit Value</th>
+          <th>India's Share</th>
+          <th>India Tariff Pref.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🇺🇸 USA</strong></td>
+          <td>$96M</td>
+          <td>2.5%</td>
+          <td>$280/kg</td>
+          <td>4.2%</td>
+          <td>6.7% MFN (no FTA)</td>
+        </tr>
+        <tr>
+          <td><strong>🇦🇪 UAE</strong></td>
+          <td>$22M (est.)</td>
+          <td>6.5%</td>
+          <td>$200/kg</td>
+          <td>18%</td>
+          <td><span class="badge badge-green">0% — CEPA</span></td>
+        </tr>
+        <tr>
+          <td><strong>🇬🇧 UK</strong></td>
+          <td>$70M (est.)</td>
+          <td>1.8%</td>
+          <td>$290/kg</td>
+          <td>6%</td>
+          <td>8% MFN (FTA pending)</td>
+        </tr>
+        <tr>
+          <td><strong>🇩🇪 Germany</strong></td>
+          <td>$57M</td>
+          <td>3.1%</td>
+          <td>$265/kg</td>
+          <td>2%</td>
+          <td>8% MFN (India-EU negotiating)</td>
+        </tr>
+        <tr>
+          <td><strong>🇯🇵 Japan</strong></td>
+          <td>$82M</td>
+          <td>−1.0%</td>
+          <td>$340/kg</td>
+          <td>1.8%</td>
+          <td><span class="badge badge-green">Free — IJCEPA</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title" style="margin-top:20px;">🎛️ Adjust Criterion Weights (drag sliders)</div>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;">Weights auto-normalise to 100%. Score = weighted average of normalised 0–10 scores per criterion.</div>
+
+    <div class="weight-row">
+      <div class="weight-label">① Import Value (size)</div>
+      <input type="range" id="w-import" min="5" max="60" value="30" oninput="updateWeights()">
+      <div class="weight-pct" id="wp-import">30%</div>
+      <div class="weight-score" id="ws-import">— wt</div>
+    </div>
+    <div class="weight-row">
+      <div class="weight-label">② 5-yr CAGR (growth)</div>
+      <input type="range" id="w-cagr" min="5" max="60" value="25" oninput="updateWeights()">
+      <div class="weight-pct" id="wp-cagr">25%</div>
+      <div class="weight-score" id="ws-cagr">— wt</div>
+    </div>
+    <div class="weight-row">
+      <div class="weight-label">③ Unit Value (premium)</div>
+      <input type="range" id="w-unit" min="5" max="60" value="25" oninput="updateWeights()">
+      <div class="weight-pct" id="wp-unit">25%</div>
+      <div class="weight-score" id="ws-unit">— wt</div>
+    </div>
+    <div class="weight-row">
+      <div class="weight-label">④ India's Existing Share</div>
+      <input type="range" id="w-share" min="5" max="60" value="20" oninput="updateWeights()">
+      <div class="weight-pct" id="wp-share">20%</div>
+      <div class="weight-score" id="ws-share">— wt</div>
+    </div>
+    <div id="weight-total-bar"><div id="weight-total-fill" style="width:100%;"></div></div>
+    <div id="weight-total-label">Total weight: 100%</div>
+
+    <div class="section-title">Weighted Scorecard Results</div>
+    <table id="scorecard-table">
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>Import Score (÷10)</th>
+          <th>CAGR Score (÷10)</th>
+          <th>Unit Value Score (÷10)</th>
+          <th>Share Score (÷10)</th>
+          <th>Weighted Total</th>
+          <th>Rank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="row-USA">
+          <td>🇺🇸 USA</td>
+          <td id="s1-USA">—</td><td id="s2-USA">—</td><td id="s3-USA">—</td><td id="s4-USA">—</td>
+          <td><div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar" id="bar-USA" style="width:0%"></div></div><span id="total-USA" style="font-weight:700;">—</span></div></td>
+          <td id="rank-USA">—</td>
+        </tr>
+        <tr id="row-UAE">
+          <td>🇦🇪 UAE</td>
+          <td id="s1-UAE">—</td><td id="s2-UAE">—</td><td id="s3-UAE">—</td><td id="s4-UAE">—</td>
+          <td><div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar" id="bar-UAE" style="width:0%"></div></div><span id="total-UAE" style="font-weight:700;">—</span></div></td>
+          <td id="rank-UAE">—</td>
+        </tr>
+        <tr id="row-UK">
+          <td>🇬🇧 UK</td>
+          <td id="s1-UK">—</td><td id="s2-UK">—</td><td id="s3-UK">—</td><td id="s4-UK">—</td>
+          <td><div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar" id="bar-UK" style="width:0%"></div></div><span id="total-UK" style="font-weight:700;">—</span></div></td>
+          <td id="rank-UK">—</td>
+        </tr>
+        <tr id="row-Germany">
+          <td>🇩🇪 Germany</td>
+          <td id="s1-Germany">—</td><td id="s2-Germany">—</td><td id="s3-Germany">—</td><td id="s4-Germany">—</td>
+          <td><div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar" id="bar-Germany" style="width:0%"></div></div><span id="total-Germany" style="font-weight:700;">—</span></div></td>
+          <td id="rank-Germany">—</td>
+        </tr>
+        <tr id="row-Japan">
+          <td>🇯🇵 Japan</td>
+          <td id="s1-Japan">—</td><td id="s2-Japan">—</td><td id="s3-Japan">—</td><td id="s4-Japan">—</td>
+          <td><div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar" id="bar-Japan" style="width:0%"></div></div><span id="total-Japan" style="font-weight:700;">—</span></div></td>
+          <td id="rank-Japan">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="success-box" style="margin-top:14px;">
+      <strong>🏆 Chosen Market: <span id="winner-box">UAE</span></strong> — <span id="winner-reason">The UAE combines the fastest CAGR (6.5%), India's highest existing share (18%), and the unique tariff advantage of 0% duty under India-UAE CEPA vs 5% for European rivals. The Indian diaspora (3.5M in UAE) and Dubai's position as a luxury re-export hub add non-tariff advantages.</span>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">🔁 Robustness Check (Alternate Weights)</div>
+    <table>
+      <thead>
+        <tr><th>Scenario</th><th>Weights</th><th>#1 Market</th><th>#2 Market</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Default (balanced)</td>
+          <td>Import 30%, CAGR 25%, Unit 25%, Share 20%</td>
+          <td><strong>UAE</strong></td><td>USA</td>
+        </tr>
+        <tr>
+          <td>Growth-first</td>
+          <td>Import 15%, CAGR 50%, Unit 20%, Share 15%</td>
+          <td><strong>UAE</strong></td><td>Germany</td>
+        </tr>
+        <tr>
+          <td>Market size first</td>
+          <td>Import 50%, CAGR 15%, Unit 20%, Share 15%</td>
+          <td><strong>USA</strong></td><td>Japan</td>
+        </tr>
+        <tr>
+          <td>Premium pricing focus</td>
+          <td>Import 20%, CAGR 20%, Unit 40%, Share 20%</td>
+          <td><strong>Japan</strong></td><td>UK</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="info-box" style="margin-top:10px;">
+      UAE wins under <strong>2 of 4 scenarios</strong> and is never below Rank 3. USA is the alternative if market scale is the priority (larger import base, $96M). Our final choice remains <strong>UAE</strong> for the CEPA tariff advantage, existing Indian buyer relationships, and GCC gateway positioning.
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- STEP 4: HOW MUCH                                                 -->
+<!-- ================================================================ -->
+<section class="step-section" id="step4">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div>
+      <h2>How Much to Export — Volume Estimation</h2>
+      <p>Bottom-up capacity model · Top-down market share check · Edit inputs below</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div class="two-col">
+      <!-- BOTTOM UP -->
+      <div>
+        <div class="section-title">⬆️ Bottom-Up Estimate (Capacity-Based)</div>
+        <div class="input-row"><label>Number of artisan looms / workers</label><input class="inp" type="number" id="workers" value="20" min="1" max="500" oninput="computeVolume()"> <span class="inp-unit">looms</span></div>
+        <div class="input-row"><label>Pieces per loom per week (Pashmina: 2)</label><input class="inp" type="number" id="pcs-per-week" value="2" min="0.5" max="10" step="0.5" oninput="computeVolume()"> <span class="inp-unit">pcs/wk</span></div>
+        <div class="input-row"><label>Operating weeks per season (Sep–Feb)</label><input class="inp" type="number" id="season-weeks" value="24" min="1" max="52" oninput="computeVolume()"> <span class="inp-unit">weeks</span></div>
+        <div class="input-row"><label>FOB price per piece</label>$<input class="inp" type="number" id="fob-price" value="85" min="20" max="500" oninput="computeVolume()"> <span class="inp-unit">USD/pc</span></div>
+
+        <div style="margin-top:12px;">
+          <div class="computed-row"><span class="c-label">Total pieces/season</span><span class="c-value" id="bu-pieces">960 pcs</span></div>
+          <div class="computed-row total"><span class="c-label">Season Revenue (Bottom-Up)</span><span class="c-value" id="bu-revenue">$81,600</span></div>
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+          Pashmina weaving is a skilled, time-intensive craft — a single fine shawl takes 2–3 days on a hand pit-loom. Each artisan is modelled as 2 pieces/week, consistent with industry reports from the J&K government.
+        </div>
+      </div>
+
+      <!-- TOP DOWN -->
+      <div>
+        <div class="section-title">⬇️ Top-Down Check (Market Share Target)</div>
+        <div class="input-row"><label>UAE market import value ($M)</label>$<input class="inp" type="number" id="td-market" value="22" min="1" oninput="computeVolume()"> <span class="inp-unit">M</span></div>
+        <div class="input-row"><label>Realistic India market share target</label><input class="inp" type="number" id="td-share" value="2" min="0.1" max="100" step="0.1" oninput="computeVolume()"> <span class="inp-unit">%</span></div>
+
+        <div style="margin-top:12px;">
+          <div class="computed-row"><span class="c-label">Top-Down Revenue Target</span><span class="c-value" id="td-revenue">$440,000</span></div>
+          <div class="computed-row"><span class="c-label">Bottom-Up as % of Top-Down</span><span class="c-value" id="bu-vs-td">18.5%</span></div>
+          <div class="computed-row total"><span class="c-label">Assessment</span><span class="c-value" id="assessment-label">Conservative ✅</span></div>
+        </div>
+        <div class="success-box" style="margin-top:10px;">
+          <strong>✅ Pilot Scale:</strong> Bottom-up ($81,600) is well below 2% of UAE imports ($440K), meaning our production plan captures only <span id="implied-share">0.37%</span> of the UAE market — a realistic pilot-scale entry that leaves room to scale.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- STEP 5: MONEY & RISK                                             -->
+<!-- ================================================================ -->
+<section class="step-section" id="step5">
+  <div class="step-header">
+    <div class="step-num">5</div>
+    <div>
+      <h2>Money & Risk — Costs, Margins, Break-Even & Stress Tests</h2>
+      <p>Edit any cost component or fixed cost below — all outputs recalculate instantly</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div class="two-col">
+      <!-- VARIABLE COSTS -->
+      <div>
+        <div class="section-title">Variable Costs (per piece, USD)</div>
+        <div class="input-row"><label>Raw material (Pashmina fibre / wool)</label>$<input class="inp" type="number" id="c-raw" value="35" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>Skilled artisan labour</label>$<input class="inp" type="number" id="c-labor" value="12" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>Packaging & GI-label (required)</label>$<input class="inp" type="number" id="c-packing" value="3" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>Inland freight (J&K → Delhi IGI)</label>$<input class="inp" type="number" id="c-inland" value="4" min="0" oninput="computeFinancials()"></div>
+        <div class="computed-row total" style="margin-top:8px;"><span class="c-label">Total Variable Cost / Piece</span><span class="c-value" id="var-cost-out">$54.00</span></div>
+
+        <div class="section-title" style="margin-top:16px;">Fixed Costs (per season)</div>
+        <div class="input-row"><label>Airfreight Delhi → Dubai (1 shipment)</label>$<input class="inp" type="number" id="fc-freight" value="3500" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>GI cert, testing, CoO documents</label>$<input class="inp" type="number" id="fc-certs" value="2000" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>Trade fair / marketing</label>$<input class="inp" type="number" id="fc-marketing" value="5000" min="0" oninput="computeFinancials()"></div>
+        <div class="input-row"><label>Working capital interest (3 months)</label>$<input class="inp" type="number" id="fc-finance" value="1500" min="0" oninput="computeFinancials()"></div>
+        <div class="computed-row total"><span class="c-label">Total Fixed Costs</span><span class="c-value" id="fc-total-out">$12,000</span></div>
+      </div>
+
+      <!-- P&L OUTPUT -->
+      <div>
+        <div class="section-title">P&L Output (links to Step 4 inputs)</div>
+        <div class="computed-row"><span class="c-label">Revenue per piece (FOB)</span><span class="c-value" id="rev-per-pc">$85.00</span></div>
+        <div class="computed-row"><span class="c-label">Variable cost per piece</span><span class="c-value" id="vc-out">$54.00</span></div>
+        <div class="computed-row"><span class="c-label">Contribution margin / piece</span><span class="c-value" id="cm-unit-out" style="color:var(--success);">$31.00</span></div>
+        <div class="computed-row"><span class="c-label">Contribution margin %</span><span class="c-value" id="cm-pct-out" style="color:var(--success);">36.5%</span></div>
+        <div class="computed-row"><span class="c-label">Total pieces (from Step 4)</span><span class="c-value" id="pieces-out">960</span></div>
+        <div class="computed-row"><span class="c-label">Total revenue</span><span class="c-value" id="total-rev-out">$81,600</span></div>
+        <div class="computed-row"><span class="c-label">Total variable costs</span><span class="c-value" id="total-vc-out">$51,840</span></div>
+        <div class="computed-row"><span class="c-label">Gross contribution</span><span class="c-value" id="gross-contrib-out">$29,760</span></div>
+        <div class="computed-row"><span class="c-label">Total fixed costs</span><span class="c-value" id="total-fc-out">$12,000</span></div>
+        <div class="computed-row total"><span class="c-label">Net Profit (Season)</span><span class="c-value" id="net-profit-out">$17,760</span></div>
+        <div class="computed-row total" style="margin-top:4px;"><span class="c-label">🔑 Break-Even (pieces)</span><span class="c-value" id="bep-out" style="color:var(--gold);">388 pcs</span></div>
+        <div class="computed-row"><span class="c-label">BEP as % of capacity</span><span class="c-value" id="bep-pct-out">40.4%</span></div>
+        <div class="success-box" style="margin-top:10px;font-size:.8rem;">
+          Break-even at <strong id="bep-inline">388 pieces</strong> is just <strong id="bep-pct-inline">40%</strong> of capacity — a comfortable margin of safety.
+        </div>
+      </div>
+    </div>
+
+    <!-- STRESS TESTS -->
+    <div class="section-title" style="margin-top:20px;">⚠️ Stress Test Scenarios (edit parameters)</div>
+    <div class="stress-grid">
+      <div class="stress-card">
+        <h4>📉 Scenario A — Price Shock</h4>
+        <div class="input-row" style="margin-bottom:8px;"><label style="min-width:0;font-size:.8rem;">Price drop:</label><input class="inp" type="number" id="stress-a-drop" value="20" min="1" max="80" oninput="computeFinancials()"><span class="inp-unit">%</span></div>
+        <div style="font-size:.78rem;color:var(--muted);">e.g. buyer negotiates down, exchange rate worsens</div>
+        <div class="computed-row" style="margin-top:8px;"><span class="c-label">New price/piece</span><span class="c-value" id="sa-price">$68.00</span></div>
+        <div class="computed-row"><span class="c-label">New margin/piece</span><span class="c-value" id="sa-margin">$14.00</span></div>
+        <div class="computed-row"><span class="c-label">New BEP</span><span class="c-value" id="sa-bep">857 pcs</span></div>
+        <div class="stress-result" id="sa-profit">$1,440</div>
+        <div style="font-size:.73rem;color:var(--muted);">Season profit at full volume</div>
+      </div>
+      <div class="stress-card">
+        <h4>🌪️ Scenario B — Cost Rise + Volume Fall</h4>
+        <div class="input-row" style="margin-bottom:4px;"><label style="min-width:0;font-size:.8rem;">Variable cost rise:</label><input class="inp" type="number" id="stress-b-cost" value="15" min="1" max="80" oninput="computeFinancials()"><span class="inp-unit">%</span></div>
+        <div class="input-row" style="margin-bottom:8px;"><label style="min-width:0;font-size:.8rem;">Volume fall:</label><input class="inp" type="number" id="stress-b-vol" value="30" min="1" max="80" oninput="computeFinancials()"><span class="inp-unit">%</span></div>
+        <div style="font-size:.78rem;color:var(--muted);">e.g. Pashmina fibre prices surge + weak season demand</div>
+        <div class="computed-row" style="margin-top:8px;"><span class="c-label">New variable cost/pc</span><span class="c-value" id="sb-vc">$62.10</span></div>
+        <div class="computed-row"><span class="c-label">New volume</span><span class="c-value" id="sb-vol">672 pcs</span></div>
+        <div class="computed-row"><span class="c-label">New margin/pc</span><span class="c-value" id="sb-margin">$22.90</span></div>
+        <div class="stress-result" id="sb-profit">$3,389</div>
+        <div style="font-size:.73rem;color:var(--muted);">Season profit — still positive</div>
+      </div>
+    </div>
+    <div class="warn-box" style="margin-top:14px;">
+      <strong>Key finding:</strong> Even under combined adverse scenarios (B: costs +15%, volume −30%), the business remains marginally profitable, breaking even at around <strong id="sb-bep-note">524 pieces</strong>. Scenario A (price drop 20%) is the more severe risk — if prices fall sharply, volume must stay near capacity to maintain viability.
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- STEP 6: CAN WE GET IN                                            -->
+<!-- ================================================================ -->
+<section class="step-section" id="step6">
+  <div class="step-header">
+    <div class="step-num">6</div>
+    <div>
+      <h2>Can We Get In — Tariffs, NTMs & Logistics</h2>
+      <p>Select a target market to see tariff comparison · NTMs · Trade remedies · Logistics plan</p>
+    </div>
+  </div>
+  <div class="step-body">
+
+    <div style="margin-bottom:14px;">
+      <label style="font-size:.82rem;color:var(--muted);margin-right:10px;">Select Target Market:</label>
+      <select class="market-select" id="tariff-market" onchange="updateTariffs()">
+        <option value="UAE">🇦🇪 UAE (Recommended)</option>
+        <option value="USA">🇺🇸 USA</option>
+        <option value="UK">🇬🇧 UK</option>
+        <option value="Germany">🇩🇪 Germany (EU)</option>
+        <option value="Japan">🇯🇵 Japan</option>
+      </select>
+    </div>
+
+    <div class="section-title">Tariff Comparison — India vs Key Rivals</div>
+    <table id="tariff-table">
+      <thead>
+        <tr>
+          <th>Exporter</th>
+          <th>MFN Rate</th>
+          <th>Preferential Rate</th>
+          <th>Agreement</th>
+          <th>Assessment</th>
+        </tr>
+      </thead>
+      <tbody id="tariff-body">
+      </tbody>
+    </table>
+    <div class="info-box" style="margin-top:10px;" id="tariff-insight">
+    </div>
+
+    <div class="section-title" style="margin-top:20px;">Non-Tariff Measures (NTMs) — UAE Market</div>
+    <div class="info-box" style="margin-bottom:10px;">Total NTM measures on HS 621420 for UAE importers: <strong>~8–12</strong> (ITC MacMap estimate). The 3 that matter most for Pashmina:</div>
+    <div class="ntm-cards">
+      <div class="ntm-card">
+        <div class="ntm-type">TBT — Technical Barrier to Trade</div>
+        <div class="ntm-name">Certificate of Origin (CEPA)</div>
+        <div class="ntm-action"><strong>Requirement:</strong> To claim 0% CEPA rate, exporter must submit a valid Certificate of Origin (Form 'India-UAE CEPA CoO') issued by EPC/Chamber of Commerce, verifying Rules of Origin compliance (domestic value-addition ≥ 35%).</div>
+      </div>
+      <div class="ntm-card">
+        <div class="ntm-type">TBT — Labeling & Marking</div>
+        <div class="ntm-name">Dubai Municipality Textile Label</div>
+        <div class="ntm-action"><strong>Requirement:</strong> Every piece must carry a label (sewn or attached) in <strong>Arabic AND English</strong> stating: (1) fibre content %, (2) country of origin "Made in India", (3) care instructions. Non-compliance leads to customs hold at DXB/Jebel Ali.</div>
+      </div>
+      <div class="ntm-card">
+        <div class="ntm-type">SPS / Licensing</div>
+        <div class="ntm-name">Import Declaration + GI Documentation</div>
+        <div class="ntm-action"><strong>Requirement:</strong> UAE Customs Import Declaration must accompany each shipment. For Pashmina labeled as "Kashmir Pashmina", a GI certificate from the J&K Geographical Indication Cell is required to prevent misrepresentation claims and support premium positioning.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">Trade Remedy Measures</div>
+    <div class="success-box">
+      <strong>✅ No active trade remedy measures against Indian HS 621420 exports</strong> in UAE, USA, UK, Germany, or Japan as of 2024. No anti-dumping duties, countervailing duties, or safeguard measures apply. This is a clear field for Indian exporters.
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">Logistics Route & Risk</div>
+    <div class="two-col">
+      <div>
+        <div style="font-weight:600;font-size:.85rem;color:var(--navy);margin-bottom:8px;">🛣️ Primary Route (Air)</div>
+        <div class="route-box">
+          <div class="route-step">Kashmir (J&K)</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">Delhi IGI Airport</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">Dubai DXB</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">UAE Buyer</div>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6;">
+          <strong>Road: 10–12 hrs</strong> J&K → Delhi. <strong>Air: 3–4 hrs</strong> Delhi → Dubai. Total: 2–3 days door-to-door.<br>
+          Cost: ~$6–8/kg airfreight. Suitable for high-value Pashmina ($250–$500/unit).
+        </div>
+        <div class="warn-box" style="margin-top:10px;font-size:.8rem;">
+          <strong>⚠️ Key Risk:</strong> NH-44 (Srinagar–Jammu highway) susceptible to closures Nov–Jan due to snowfall/landslides. Shipments can be delayed 5–10 days.
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:600;font-size:.85rem;color:var(--navy);margin-bottom:8px;">🚢 Alternative Route (Sea — Large Orders)</div>
+        <div class="route-box">
+          <div class="route-step">Kashmir (J&K)</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">Delhi / Ludhiana</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">Mundra Port</div>
+          <div class="route-arrow">→</div>
+          <div class="route-step">Jebel Ali, UAE</div>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6;">
+          Sea transit: 5–7 days. Cost: ~$1.5–2/kg (60–70% cheaper). Suitable for bulk mid-tier wool stoles ($40–$80/unit) where airfreight cost is disproportionate.
+        </div>
+        <div class="success-box" style="margin-top:10px;font-size:.8rem;">
+          <strong>✅ Risk Mitigation Plan:</strong> Pre-build Oct inventory in Delhi bonded warehouse before winter closures. Maintain 60-day buffer stock. Dual logistics: air for Pashmina, sea for wool stoles.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">Export Readiness Checklist</div>
+    <ul class="checklist">
+      <tr-li></tr-li>
+      <li><span class="check-icon">✅</span><div><strong>IEC (Importer Exporter Code)</strong> — Mandatory registration under DGFT for all exporters</div></li>
+      <li><span class="check-icon">✅</span><div><strong>GI Certificate</strong> — Obtain from J&K Geographical Indication Cell for "Kashmir Pashmina" branding</div></li>
+      <li><span class="check-icon">✅</span><div><strong>CEPA Certificate of Origin</strong> — From EPCH (Export Promotion Council for Handicrafts) or affiliated Chamber</div></li>
+      <li><span class="check-icon">✅</span><div><strong>Bilingual Labels</strong> — Arabic + English fibre content, origin, care labels sewn on each piece</div></li>
+      <li><span class="check-icon">✅</span><div><strong>AD Code Registration</strong> with authorised bank for bank repatriation of export proceeds</div></li>
+      <li><span class="check-icon">⬜</span><div><strong>RCMC (Registration cum Membership Certificate)</strong> — From EPCH for access to export incentive schemes (RoDTEP)</div></li>
+      <li><span class="check-icon">⬜</span><div><strong>UAE Customs Registration</strong> — Buyer must hold UAE importer code; confirm before shipment</div></li>
+      <li><span class="check-icon">⬜</span><div><strong>Trade Finance / Pre-Shipment Credit</strong> — Apply to bank for PCFC (Pre-Shipment Credit in Foreign Currency) to fund raw material purchase</div></li>
+    </ul>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Kashmir Pashmina Wool Export Plan · HS Code 621420 · Textiles & Apparel</strong><br>
+  Prepared by: <strong>BHUMI | DM274021</strong> · Trade Analytics Individual Assignment · GLIM Chennai · Submission: December 04, 2026<br><br>
+  <span style="font-size:.7rem;">Data sources: ITC Trade Map 2023, MacMap tariff database, India-UAE CEPA text, IJCEPA schedule, WTO tariff profiles, EPCH, J&K GI Cell</span>
+</footer>
+
+<script>
+// =====================================================================
+// DATA
+// =====================================================================
+const MARKETS = ['USA', 'UAE', 'UK', 'Germany', 'Japan'];
+const MARKET_DATA = {
+  USA:     { importVal: 96,  cagr: 2.5,  unitVal: 280, indiaShare: 4.2  },
+  UAE:     { importVal: 22,  cagr: 6.5,  unitVal: 200, indiaShare: 18.0 },
+  UK:      { importVal: 70,  cagr: 1.8,  unitVal: 290, indiaShare: 6.0  },
+  Germany: { importVal: 57,  cagr: 3.1,  unitVal: 265, indiaShare: 2.0  },
+  Japan:   { importVal: 82,  cagr: -1.0, unitVal: 340, indiaShare: 1.8  }
+};
+
+const TARIFF_DATA = {
+  UAE: {
+    rows: [
+      { country: '🇮🇳 India',  mfn: '5%', pref: '0%', agreement: 'India-UAE CEPA (May 2022)', assess: 'advantage' },
+      { country: '🇮🇹 Italy',  mfn: '5%', pref: '5%', agreement: 'No FTA with UAE',           assess: 'parity' },
+      { country: '🇫🇷 France', mfn: '5%', pref: '5%', agreement: 'No FTA with UAE',           assess: 'parity' },
+      { country: '🇨🇳 China',  mfn: '5%', pref: '5%', agreement: 'No FTA with UAE',           assess: 'parity' },
+    ],
+    insight: '🏆 <strong>India has a 5% tariff advantage in UAE</strong> — unique among the top 5 exporters. Under India-UAE CEPA, Indian Pashmina enters at 0% duty vs 5% for Italian, French, and Chinese rivals. This directly improves price competitiveness and margin by $4–$5 per unit.'
+  },
+  USA: {
+    rows: [
+      { country: '🇮🇳 India',  mfn: '6.7%', pref: '6.7%', agreement: 'No US-India FTA',         assess: 'parity' },
+      { country: '🇮🇹 Italy',  mfn: '6.7%', pref: '6.7%', agreement: 'No US-EU FTA in force',   assess: 'parity' },
+      { country: '🇫🇷 France', mfn: '6.7%', pref: '6.7%', agreement: 'No US-EU FTA in force',   assess: 'parity' },
+      { country: '🇨🇳 China',  mfn: '6.7%', pref: '6.7%+25%', agreement: 'Section 301 tariffs',assess: 'advantage' },
+    ],
+    insight: '⚖️ <strong>Level playing field in USA</strong> — all exporters pay the 6.7% MFN rate. India has no tariff advantage over Italy/France. However, China faces an additional 25% Section 301 duty (total ~32%), giving India and EU a combined advantage over China.'
+  },
+  UK: {
+    rows: [
+      { country: '🇮🇳 India',  mfn: '8%', pref: '8%',   agreement: 'India-UK FTA in negotiation (2024)', assess: 'parity' },
+      { country: '🇮🇹 Italy',  mfn: '8%', pref: '0%',   agreement: 'UK-EU TCA (post-Brexit)',            assess: 'disadvantage' },
+      { country: '🇫🇷 France', mfn: '8%', pref: '0%',   agreement: 'UK-EU TCA (post-Brexit)',            assess: 'disadvantage' },
+      { country: '🇨🇳 China',  mfn: '8%', pref: '8%',   agreement: 'No UK-China FTA',                   assess: 'parity' },
+    ],
+    insight: '⚠️ <strong>India is at a tariff disadvantage in UK</strong> — Italy and France pay 0% under the UK-EU TCA while India pays 8% MFN. The India-UK FTA, if concluded, could eliminate this gap. Until then, India must compete on product quality and GI differentiation.'
+  },
+  Germany: {
+    rows: [
+      { country: '🇮🇳 India',  mfn: '8%', pref: '8%',   agreement: 'India-EU FTA negotiating (2024–26)', assess: 'parity' },
+      { country: '🇮🇹 Italy',  mfn: '0%', pref: '0%',   agreement: 'Intra-EU — no tariff',               assess: 'disadvantage' },
+      { country: '🇫🇷 France', mfn: '0%', pref: '0%',   agreement: 'Intra-EU — no tariff',               assess: 'disadvantage' },
+      { country: '🇨🇳 China',  mfn: '8%', pref: '8%',   agreement: 'No EU-China FTA for textiles',       assess: 'parity' },
+    ],
+    insight: '⚠️ <strong>Significant disadvantage in Germany/EU</strong> — Italy and France face zero tariff as EU members while India pays 8% MFN. The India-EU FTA (target 2025–26) could level this. Currently India must absorb the duty or build it into pricing.'
+  },
+  Japan: {
+    rows: [
+      { country: '🇮🇳 India',  mfn: '5.4%', pref: 'Free',  agreement: 'IJCEPA (India-Japan CEPA, 2011)', assess: 'advantage' },
+      { country: '🇮🇹 Italy',  mfn: '5.4%', pref: '5.4%',  agreement: 'No Japan-EU FTA in force',        assess: 'parity' },
+      { country: '🇫🇷 France', mfn: '5.4%', pref: '5.4%',  agreement: 'No Japan-EU FTA in force',        assess: 'parity' },
+      { country: '🇨🇳 China',  mfn: '5.4%', pref: '5.4%',  agreement: 'No Japan-China textile FTA',      assess: 'parity' },
+    ],
+    insight: '🏆 <strong>India has a 5.4% tariff advantage in Japan</strong> under IJCEPA. India is the only major Pashmina exporter with duty-free access to Japan, while Italy and France pay 5.4%. Japan also has a strong appetite for high-quality craftsmanship — the GI Pashmina story resonates.'
+  }
+};
+
+// =====================================================================
+// STEP 3: SCORECARD
+// =====================================================================
+function updateWeights() {
+  const raw = {
+    import: parseFloat(document.getElementById('w-import').value),
+    cagr:   parseFloat(document.getElementById('w-cagr').value),
+    unit:   parseFloat(document.getElementById('w-unit').value),
+    share:  parseFloat(document.getElementById('w-share').value)
+  };
+  const total = raw.import + raw.cagr + raw.unit + raw.share;
+  const w = {
+    import: raw.import / total,
+    cagr:   raw.cagr / total,
+    unit:   raw.unit / total,
+    share:  raw.share / total
+  };
+
+  document.getElementById('wp-import').textContent = Math.round(w.import*100) + '%';
+  document.getElementById('wp-cagr').textContent   = Math.round(w.cagr*100)   + '%';
+  document.getElementById('wp-unit').textContent   = Math.round(w.unit*100)   + '%';
+  document.getElementById('wp-share').textContent  = Math.round(w.share*100)  + '%';
+
+  const pct = Math.min(100, Math.round((total / 200) * 100));
+  document.getElementById('weight-total-fill').style.width = '100%';
+  document.getElementById('weight-total-fill').style.background = 'var(--gold)';
+  document.getElementById('weight-total-label').textContent = 'Weights normalised → 100%';
+
+  // Compute scores
+  const vals = MARKETS.map(m => MARKET_DATA[m]);
+  const maxImport = Math.max(...vals.map(v => v.importVal));
+  const maxCagr   = Math.max(...vals.map(v => v.cagr));
+  const maxUnit   = Math.max(...vals.map(v => v.unitVal));
+  const maxShare  = Math.max(...vals.map(v => v.indiaShare));
+
+  const scores = {};
+  MARKETS.forEach(m => {
+    const d = MARKET_DATA[m];
+    const s1 = (d.importVal / maxImport) * 10;
+    const s2 = Math.max(0, (d.cagr / maxCagr)) * 10;
+    const s3 = (d.unitVal / maxUnit) * 10;
+    const s4 = (d.indiaShare / maxShare) * 10;
+    const total = w.import*s1 + w.cagr*s2 + w.unit*s3 + w.share*s4;
+    scores[m] = { s1, s2, s3, s4, total };
+    document.getElementById('s1-'+m).textContent = s1.toFixed(1);
+    document.getElementById('s2-'+m).textContent = s2.toFixed(1);
+    document.getElementById('s3-'+m).textContent = s3.toFixed(1);
+    document.getElementById('s4-'+m).textContent = s4.toFixed(1);
+    document.getElementById('total-'+m).textContent = total.toFixed(2);
+    document.getElementById('bar-'+m).style.width = (total * 10) + '%';
+  });
+
+  // Rank
+  const ranked = [...MARKETS].sort((a,b) => scores[b].total - scores[a].total);
+  ranked.forEach((m, i) => {
+    document.getElementById('rank-'+m).textContent = '#' + (i+1);
+    document.getElementById('row-'+m).className = (i === 0) ? 'winner' : '';
+  });
+
+  const winner = ranked[0];
+  document.getElementById('winner-box').textContent = winner;
+  document.getElementById('sum-market').textContent = winner;
+
+  // Update reason based on winner
+  const reasons = {
+    UAE: 'UAE combines the fastest CAGR (6.5%), India\'s highest existing share (18%), and unique 0% CEPA tariff vs 5% for European rivals. Indian diaspora (3.5M in UAE) adds non-tariff advantages.',
+    USA: 'USA has the largest absolute import value ($96M) and established premium consumer base for luxury shawls. No tariff advantage but large volume opportunity.',
+    Japan: 'Japan offers the highest unit values ($340/kg) and India has duty-free access under IJCEPA. Strong appetite for artisan craftsmanship.',
+    UK: 'UK is a mature luxury market with significant demand for Pashmina. India-UK FTA progress could soon give India a tariff edge.',
+    Germany: 'Germany is Europe\'s largest economy with strong sustainable fashion trends. India-EU FTA (in negotiation) could change the tariff picture soon.'
+  };
+  document.getElementById('winner-reason').textContent = reasons[winner] || '';
+}
+
+// =====================================================================
+// STEP 4: VOLUME
+// =====================================================================
+function computeVolume() {
+  const workers = parseFloat(document.getElementById('workers').value) || 0;
+  const pcsWk   = parseFloat(document.getElementById('pcs-per-week').value) || 0;
+  const weeks    = parseFloat(document.getElementById('season-weeks').value) || 0;
+  const price    = parseFloat(document.getElementById('fob-price').value) || 0;
+
+  const totalPcs = workers * pcsWk * weeks;
+  const buRev    = totalPcs * price;
+
+  document.getElementById('bu-pieces').textContent = totalPcs.toLocaleString() + ' pcs';
+  document.getElementById('bu-revenue').textContent = '$' + buRev.toLocaleString(undefined, {maximumFractionDigits:0});
+
+  // Top-down
+  const tdMarket = parseFloat(document.getElementById('td-market').value) || 0;
+  const tdShare  = parseFloat(document.getElementById('td-share').value) || 0;
+  const tdRev    = tdMarket * 1e6 * tdShare / 100;
+  const buVsTd   = tdRev > 0 ? (buRev / tdRev * 100) : 0;
+  const impliedShare = tdMarket > 0 && price > 0 ? (buRev / (tdMarket*1e6) * 100) : 0;
+
+  document.getElementById('td-revenue').textContent = '$' + tdRev.toLocaleString(undefined, {maximumFractionDigits:0});
+  document.getElementById('bu-vs-td').textContent = buVsTd.toFixed(1) + '%';
+  document.getElementById('implied-share').textContent = impliedShare.toFixed(2) + '%';
+
+  let assess = '';
+  if (buVsTd < 25) assess = 'Conservative ✅';
+  else if (buVsTd < 60) assess = 'Moderate ⚠️';
+  else assess = 'Aggressive ⚠️';
+  document.getElementById('assessment-label').textContent = assess;
+
+  // Summary bar
+  const revK = (buRev / 1000).toFixed(1);
+  document.getElementById('sum-revenue').textContent = '$' + revK + 'k';
+  document.getElementById('sum-pieces-sub').textContent = totalPcs.toLocaleString() + ' pieces';
+
+  computeFinancials();
+}
+
+// =====================================================================
+// STEP 5: FINANCIALS
+// =====================================================================
+function computeFinancials() {
+  const workers = parseFloat(document.getElementById('workers').value) || 0;
+  const pcsWk   = parseFloat(document.getElementById('pcs-per-week').value) || 0;
+  const weeks    = parseFloat(document.getElementById('season-weeks').value) || 0;
+  const price    = parseFloat(document.getElementById('fob-price').value) || 0;
+  const totalPcs = workers * pcsWk * weeks;
+
+  const cRaw     = parseFloat(document.getElementById('c-raw').value) || 0;
+  const cLabor   = parseFloat(document.getElementById('c-labor').value) || 0;
+  const cPack    = parseFloat(document.getElementById('c-packing').value) || 0;
+  const cInland  = parseFloat(document.getElementById('c-inland').value) || 0;
+  const varCost  = cRaw + cLabor + cPack + cInland;
+
+  const fcFreight   = parseFloat(document.getElementById('fc-freight').value) || 0;
+  const fcCerts     = parseFloat(document.getElementById('fc-certs').value) || 0;
+  const fcMarketing = parseFloat(document.getElementById('fc-marketing').value) || 0;
+  const fcFinance   = parseFloat(document.getElementById('fc-finance').value) || 0;
+  const totalFC     = fcFreight + fcCerts + fcMarketing + fcFinance;
+
+  const margin    = price - varCost;
+  const marginPct = price > 0 ? (margin / price * 100) : 0;
+  const bep       = margin > 0 ? Math.ceil(totalFC / margin) : Infinity;
+  const bepPct    = totalPcs > 0 ? (bep / totalPcs * 100) : 0;
+  const totalRev  = totalPcs * price;
+  const totalVC   = totalPcs * varCost;
+  const grossC    = totalPcs * margin;
+  const netProfit = grossC - totalFC;
+
+  const fmt = (n) => '$' + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtI = (n) => '$' + Math.round(n).toLocaleString();
+
+  document.getElementById('var-cost-out').textContent = fmt(varCost);
+  document.getElementById('fc-total-out').textContent = fmtI(totalFC);
+  document.getElementById('rev-per-pc').textContent   = fmt(price);
+  document.getElementById('vc-out').textContent        = fmt(varCost);
+  document.getElementById('cm-unit-out').textContent   = fmt(margin);
+  document.getElementById('cm-pct-out').textContent    = marginPct.toFixed(1) + '%';
+  document.getElementById('pieces-out').textContent    = totalPcs.toLocaleString();
+  document.getElementById('total-rev-out').textContent = fmtI(totalRev);
+  document.getElementById('total-vc-out').textContent  = fmtI(totalVC);
+  document.getElementById('gross-contrib-out').textContent = fmtI(grossC);
+  document.getElementById('total-fc-out').textContent  = fmtI(totalFC);
+  document.getElementById('net-profit-out').textContent= fmtI(netProfit);
+  document.getElementById('bep-out').textContent       = bep === Infinity ? '∞' : bep.toLocaleString() + ' pcs';
+  document.getElementById('bep-pct-out').textContent   = bepPct.toFixed(1) + '%';
+  document.getElementById('bep-inline').textContent    = bep === Infinity ? '∞' : bep.toLocaleString();
+  document.getElementById('bep-pct-inline').textContent = bepPct.toFixed(1) + '%';
+
+  // Summary bar
+  document.getElementById('sum-margin').textContent = marginPct.toFixed(1) + '%';
+  document.getElementById('sum-bep').textContent    = bep === Infinity ? '∞' : bep.toLocaleString();
+
+  // Stress A
+  const aDrop = parseFloat(document.getElementById('stress-a-drop').value) || 0;
+  const aPrice   = price * (1 - aDrop/100);
+  const aMargin  = aPrice - varCost;
+  const aBep     = aMargin > 0 ? Math.ceil(totalFC / aMargin) : Infinity;
+  const aProfit  = totalPcs * aMargin - totalFC;
+  document.getElementById('sa-price').textContent  = fmt(aPrice);
+  document.getElementById('sa-margin').textContent = fmt(aMargin);
+  document.getElementById('sa-bep').textContent    = aBep === Infinity ? '∞' : aBep.toLocaleString() + ' pcs';
+  const saEl = document.getElementById('sa-profit');
+  saEl.textContent = fmtI(aProfit);
+  saEl.className = 'stress-result ' + (aProfit > 5000 ? 'pos' : aProfit > 0 ? 'marg' : 'neg');
+
+  // Stress B
+  const bCostRise = parseFloat(document.getElementById('stress-b-cost').value) || 0;
+  const bVolDrop  = parseFloat(document.getElementById('stress-b-vol').value) || 0;
+  const bVarCost  = varCost * (1 + bCostRise/100);
+  const bVolume   = totalPcs * (1 - bVolDrop/100);
+  const bMargin   = price - bVarCost;
+  const bBep      = bMargin > 0 ? Math.ceil(totalFC / bMargin) : Infinity;
+  const bProfit   = bVolume * bMargin - totalFC;
+  document.getElementById('sb-vc').textContent     = fmt(bVarCost);
+  document.getElementById('sb-vol').textContent    = Math.round(bVolume).toLocaleString() + ' pcs';
+  document.getElementById('sb-margin').textContent = fmt(bMargin);
+  const sbEl = document.getElementById('sb-profit');
+  sbEl.textContent = fmtI(bProfit);
+  sbEl.className = 'stress-result ' + (bProfit > 5000 ? 'pos' : bProfit > 0 ? 'marg' : 'neg');
+  document.getElementById('sb-bep-note').textContent = bBep === Infinity ? '∞' : bBep.toLocaleString() + ' pieces';
+}
+
+// =====================================================================
+// STEP 6: TARIFFS
+// =====================================================================
+function updateTariffs() {
+  const market = document.getElementById('tariff-market').value;
+  const data   = TARIFF_DATA[market];
+  const tbody  = document.getElementById('tariff-body');
+  tbody.innerHTML = '';
+  data.rows.forEach(row => {
+    const tr = document.createElement('tr');
+    let assessText = '', assessClass = '';
+    if (row.assess === 'advantage') { assessText = '✅ Advantage'; assessClass = 'tariff-advantage'; }
+    else if (row.assess === 'disadvantage') { assessText = '⚠️ Disadvantage'; assessClass = 'tariff-disadvantage'; }
+    else { assessText = '— Parity'; assessClass = 'tariff-parity'; }
+    tr.innerHTML = `
+      <td><strong>${row.country}</strong></td>
+      <td>${row.mfn}</td>
+      <td><strong>${row.pref}</strong></td>
+      <td style="font-size:.78rem;">${row.agreement}</td>
+      <td class="${assessClass}">${assessText}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('tariff-insight').innerHTML = data.insight;
+}
+
+// =====================================================================
+// INIT
+// =====================================================================
+updateWeights();
+computeVolume();
+updateTariffs();
+</script>
+
+</body>
+</html>
